@@ -41,7 +41,7 @@
     "iconv-lite": "^0.7.3",
     "jszip": "^3.10.1",
     "md5": "^2.3.0",
-    "rtf-stream-parser": "^3.8.1"
+    "rtf-stream-parser": "^4.0.0"
   },
   "devDependencies": {
     "@babel/core": "^7.29.0",

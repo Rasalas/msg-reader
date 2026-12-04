@@ -104,6 +104,30 @@ describe('extractMsg', () => {
         expect(result.attachments[0].fileName).toBe('attachment.pdf');
     });
 
+    test('uses the encapsulated RTF body when MSG HTML is unavailable', () => {
+        const rtf = Buffer.from(
+            String.raw`{\rtf1\ansi\ansicpg1252\fromtext Freundliche Gr\'fc\'dfe}`,
+            'ascii'
+        );
+        // A normal PidTagRtfCompressed stream may declare its payload uncompressed.
+        const header = Buffer.alloc(16);
+        header.writeUInt32LE(rtf.length + 12, 0);
+        header.writeUInt32LE(rtf.length, 4);
+        header.write('MELA', 8, 'ascii');
+
+        mockGetFileData.mockReturnValue({
+            subject: 'RTF-only message',
+            body: 'Fallback text',
+            compressedRtf: Uint8Array.from(Buffer.concat([header, rtf])),
+            attachments: []
+        });
+
+        const result = extractMsg(new ArrayBuffer(0));
+
+        expect(result.bodyContentHTML).toContain('Freundliche Grüße');
+        expect(result.bodyContentHTML).not.toContain('Fallback text');
+    });
+
     test('decodes MSG HTML using Windows-1252 internet codepage', () => {
         mockGetFileData.mockReturnValue({
             subject: 'German text',
