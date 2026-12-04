@@ -231,8 +231,8 @@ export function messageToEml(message) {
         regularAttachments.length > 0
             ? `Content-Type: multipart/mixed; boundary="${boundaryMixed}"`
             : inlineAttachments.length > 0
-              ? `Content-Type: multipart/related; boundary="${boundaryRelated}"`
-              : `Content-Type: multipart/alternative; boundary="${boundaryAlt}"`
+                ? `Content-Type: multipart/related; boundary="${boundaryRelated}"`
+                : `Content-Type: multipart/alternative; boundary="${boundaryAlt}"`
     ].filter(Boolean);
 
     const alternativeParts = [
@@ -271,14 +271,14 @@ export function messageToEml(message) {
     const alternativeOrRelatedBody =
         inlineAttachments.length > 0
             ? [
-                  `--${boundaryRelated}`,
-                  `Content-Type: multipart/alternative; boundary="${boundaryAlt}"`,
-                  '',
-                  alternativeParts.join('\r\n'),
-                  ...relatedParts,
-                  `--${boundaryRelated}--`,
-                  ''
-              ].join('\r\n')
+                `--${boundaryRelated}`,
+                `Content-Type: multipart/alternative; boundary="${boundaryAlt}"`,
+                '',
+                alternativeParts.join('\r\n'),
+                ...relatedParts,
+                `--${boundaryRelated}--`,
+                ''
+            ].join('\r\n')
             : alternativeParts.join('\r\n');
 
     if (regularAttachments.length === 0) {
@@ -348,14 +348,14 @@ export function messageToHtmlDocument(message) {
             <h2>Attachments</h2>
             <ul>
                 ${regularAttachments
-                    .map(
-                        (attachment) => `
+        .map(
+            (attachment) => `
                 <li>
                     <a href="${escapeHTML(attachment.contentBase64)}" download="${escapeHTML(attachment.fileName || 'attachment')}">${escapeHTML(attachment.fileName || 'attachment')}</a>
                     <span>${escapeHTML(attachment.attachMimeTag || 'application/octet-stream')}</span>
                 </li>`
-                    )
-                    .join('')}
+        )
+        .join('')}
             </ul>
         </section>`
             : '';
