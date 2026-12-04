@@ -85,7 +85,7 @@ export class MessageContentRenderer {
                     <div class="message-meta"><strong>From:</strong> ${from}</div>
                     ${toRecipients ? `<div class="message-meta"><strong>To:</strong> ${toRecipients}</div>` : ''}
                     ${ccRecipients ? `<div class="message-meta"><strong>CC:</strong> ${ccRecipients}</div>` : ''}
-                    <div class="message-timestamp">${msgInfo.timestamp.toLocaleString()}</div>
+                    <div class="message-timestamp">${msgInfo.timestamp?.toLocaleString() ?? 'Unknown date'}</div>
                 </div>
                 <div class="prose max-w-none">
                     <div class="email-content" style="position: relative; isolation: isolate;">
