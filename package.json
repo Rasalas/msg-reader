@@ -17,8 +17,8 @@
     "test": "jest",
     "test:watch": "jest --watch",
     "test:coverage": "jest --coverage",
-    "lint": "eslint src/js/**/*.js",
-    "lint:fix": "eslint src/js/**/*.js --fix",
+    "lint": "eslint \"src/js/**/*.js\"",
+    "lint:fix": "eslint \"src/js/**/*.js\" --fix",
     "format": "prettier --write \"src/js/**/*.js\"",
     "format:check": "prettier --check \"src/js/**/*.js\""
   },
