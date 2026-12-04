@@ -29,9 +29,12 @@ jest.mock('dompurify', () => {
     return purifier;
 });
 
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import MessageHandler from '../../src/js/MessageHandler.js';
 import UIManager from '../../src/js/UIManager.js';
 import FileHandler from '../../src/js/FileHandler.js';
+import { extractMsg } from '../../src/js/utils.js';
 import {
     setupFullDOM,
     createMockParsedMessage,
@@ -114,6 +117,23 @@ describe('File Opening Flow Integration', () => {
             expect(domElements.messageItems.children.length).toBe(1);
             expect(domElements.messageItems.innerHTML).toContain('Important Meeting');
             expect(domElements.messageItems.innerHTML).toContain('Alice Johnson');
+        });
+
+        it('opens a parsed MSG with no date and keeps its body visible', () => {
+            // A synthetic Outlook MSG with a subject and body but no MAPI date fields.
+            const bytes = readFileSync(join(__dirname, '../fixtures/undated-synthetic.msg'));
+            const parsed = extractMsg(Uint8Array.from(bytes).buffer);
+            const message = messageHandler.addMessage(parsed, 'undated-synthetic.msg');
+
+            expect(message.timestamp).toBeNull();
+            expect(() => uiManager.showMessage(message)).not.toThrow();
+            expect(domElements.messageItems.textContent).toContain('Unknown date');
+            expect(domElements.messageViewer.querySelector('.message-timestamp').textContent).toBe(
+                'Unknown date'
+            );
+            expect(domElements.messageViewer.querySelector('.email-content').textContent).toContain(
+                'Release smoke plain-text body for the local MSG parser.'
+            );
         });
 
         it('should process EML file and render message in list', async () => {
