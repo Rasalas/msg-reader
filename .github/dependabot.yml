@@ -1,27 +1,56 @@
 version: 2
 
-# One weekly PR for version updates across the web app, desktop app and CI.
-# Security updates remain independent so fixes do not wait for this schedule.
-multi-ecosystem-groups:
-  dependencies:
+# Group routine updates by component; majors and security fixes stay separate.
+# Tauri npm packages are kept apart from the web app. Review coordinated
+# JavaScript and Rust Tauri upgrades together when a release requires it.
+updates:
+  - package-ecosystem: npm
+    directory: "/"
     schedule:
-      interval: "weekly"
-      day: "monday"
+      interval: weekly
+      day: monday
     commit-message:
       prefix: "chore(deps)"
+    groups:
+      desktop-js:
+        applies-to: version-updates
+        patterns: ["@tauri-apps/*"]
+        update-types: [minor, patch]
+      web-runtime:
+        applies-to: version-updates
+        dependency-type: production
+        patterns: ["*"]
+        exclude-patterns: ["@tauri-apps/*"]
+        update-types: [minor, patch]
+      web-tooling:
+        applies-to: version-updates
+        dependency-type: development
+        patterns: ["*"]
+        exclude-patterns: ["@tauri-apps/*"]
+        update-types: [minor, patch]
 
-updates:
-  - package-ecosystem: "npm"
-    directory: "/"
-    patterns: ["*"]
-    multi-ecosystem-group: "dependencies"
-
-  - package-ecosystem: "cargo"
+  - package-ecosystem: cargo
     directory: "/src-tauri"
-    patterns: ["*"]
-    multi-ecosystem-group: "dependencies"
+    schedule:
+      interval: weekly
+      day: monday
+    commit-message:
+      prefix: "chore(deps)"
+    groups:
+      desktop-rust:
+        applies-to: version-updates
+        patterns: ["*"]
+        update-types: [minor, patch]
 
-  - package-ecosystem: "github-actions"
+  - package-ecosystem: github-actions
     directory: "/"
-    patterns: ["*"]
-    multi-ecosystem-group: "dependencies"
+    schedule:
+      interval: weekly
+      day: monday
+    commit-message:
+      prefix: "chore(deps)"
+    groups:
+      ci-actions:
+        applies-to: version-updates
+        patterns: ["*"]
+        update-types: [minor, patch]
