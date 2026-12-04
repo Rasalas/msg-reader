@@ -31,7 +31,7 @@
   "description": "A web-based MSG and EML email file reader",
   "dependencies": {
     "@kenjiuno/decompressrtf": "^0.1.4",
-    "@kenjiuno/msgreader": "^1.28.0",
+    "@kenjiuno/msgreader": "^1.29.0",
     "@tauri-apps/api": "^2.11.1",
     "@tauri-apps/plugin-dialog": "^2.7.1",
     "@tauri-apps/plugin-process": "^2.3.1",
@@ -39,9 +39,9 @@
     "buffer": "^6.0.3",
     "dompurify": "^3.5.1",
     "iconv-lite": "^0.7.3",
-    "jszip": "^3.10.1",
+    "jszip": "^3.10.2",
     "md5": "^2.3.0",
-    "rtf-stream-parser": "^3.8.1"
+    "rtf-stream-parser": "^4.0.0"
   },
   "devDependencies": {
     "@babel/core": "^7.29.0",
