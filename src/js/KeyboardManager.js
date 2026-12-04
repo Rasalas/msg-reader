@@ -532,15 +532,15 @@ class KeyboardManager {
                 <h3>${section.title}</h3>
                 <dl class="shortcut-list">
                     ${section.shortcuts
-                        .map(
-                            (shortcut) => `
+        .map(
+            (shortcut) => `
                         <div class="shortcut-item">
                             <dt>${shortcut.keys.map((k) => `<kbd>${k}</kbd>`).join(' / ')}</dt>
                             <dd>${shortcut.description}</dd>
                         </div>
                     `
-                        )
-                        .join('')}
+        )
+        .join('')}
                 </dl>
             </div>
         `

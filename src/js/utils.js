@@ -600,11 +600,11 @@ function extractMsgHtmlContent(msgInfo, debugData = null) {
                     typeof decompressedRtf === 'string'
                         ? decompressedRtf
                         : decodeBytes(
-                              decompressedRtf instanceof Uint8Array
-                                  ? decompressedRtf
-                                  : Uint8Array.from(Object.values(decompressedRtf)),
-                              'latin1'
-                          );
+                            decompressedRtf instanceof Uint8Array
+                                ? decompressedRtf
+                                : Uint8Array.from(Object.values(decompressedRtf)),
+                            'latin1'
+                        );
             }
 
             const result = convertRTFToHTML(decompressedRtf);
@@ -674,11 +674,11 @@ export function extractMsg(fileBuffer, options = {}) {
     // Initialize debug data object if collecting
     const debugData = collectDebugData
         ? {
-              fileType: 'msg',
-              rawSize: fileBuffer.byteLength,
-              rawBuffer: fileBuffer,
-              timestamp: new Date().toISOString()
-          }
+            fileType: 'msg',
+            rawSize: fileBuffer.byteLength,
+            rawBuffer: fileBuffer,
+            timestamp: new Date().toISOString()
+        }
         : null;
 
     const result = initializeMsgReader(fileBuffer);
@@ -838,11 +838,11 @@ export function extractEml(fileBuffer, options = {}) {
     // Initialize debug data object if collecting
     const debugData = collectDebugData
         ? {
-              fileType: 'eml',
-              rawSize: fileBuffer.byteLength,
-              rawBuffer: fileBuffer,
-              timestamp: new Date().toISOString()
-          }
+            fileType: 'eml',
+            rawSize: fileBuffer.byteLength,
+            rawBuffer: fileBuffer,
+            timestamp: new Date().toISOString()
+        }
         : null;
 
     try {

@@ -17,8 +17,8 @@
     "test": "jest",
     "test:watch": "jest --watch",
     "test:coverage": "jest --coverage",
-    "lint": "eslint src/js/**/*.js",
-    "lint:fix": "eslint src/js/**/*.js --fix",
+    "lint": "eslint \"src/js/**/*.js\"",
+    "lint:fix": "eslint \"src/js/**/*.js\" --fix",
     "format": "prettier --write \"src/js/**/*.js\"",
     "format:check": "prettier --check \"src/js/**/*.js\""
   },
@@ -41,7 +41,7 @@
     "iconv-lite": "^0.7.3",
     "jszip": "^3.10.2",
     "md5": "^2.3.0",
-    "rtf-stream-parser": "^3.8.1"
+    "rtf-stream-parser": "^4.0.0"
   },
   "devDependencies": {
     "@babel/core": "^7.29.0",
