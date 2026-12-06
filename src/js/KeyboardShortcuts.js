@@ -70,7 +70,7 @@ export const SHORTCUTS = {
             keys: ['s'],
             action: 'togglePin',
             contexts: [KEYBOARD_CONTEXTS.MAIN],
-            description: 'Pin/unpin message'
+            description: 'Bookmark/unbookmark message'
         },
         {
             keys: ['Delete', 'Backspace'],
@@ -159,7 +159,7 @@ export const HELP_MODAL_SECTIONS = [
     {
         title: 'Actions',
         shortcuts: [
-            { keys: ['s'], description: 'Pin/unpin message' },
+            { keys: ['s'], description: 'Bookmark/unbookmark message' },
             { keys: ['Delete'], description: 'Delete message' },
             { keys: ['Ctrl/\u2318+O'], description: 'Open file picker' },
             { keys: ['Ctrl/\u2318+P'], description: 'Print message' },

@@ -194,6 +194,17 @@ describe('KeyboardManager', () => {
             expect(mockApp.showMessage).toHaveBeenCalledWith(1);
         });
 
+        test('ignores shortcuts while a modal dialog is open', () => {
+            mockApp.messageHandler.getCurrentMessage.mockReturnValue(mockMessages[0]);
+            const dialog = document.createElement('dialog');
+            dialog.setAttribute('open', '');
+            document.body.appendChild(dialog);
+
+            keyboardManager.handleKeyDown(createKeyEvent('j'));
+
+            expect(mockApp.showMessage).not.toHaveBeenCalled();
+        });
+
         test('ArrowUp selects previous message', () => {
             mockApp.messageHandler.getCurrentMessage.mockReturnValue(mockMessages[1]);
             const event = createKeyEvent('ArrowUp');
@@ -714,7 +725,7 @@ describe('KeyboardManager', () => {
             mockApp.messageHandler.isPinned.mockReturnValue(true);
             const event = createKeyEvent('s');
             keyboardManager.handleKeyDown(event);
-            expect(keyboardManager.srAnnouncements.textContent).toBe('Message pinned');
+            expect(keyboardManager.srAnnouncements.textContent).toBe('Message bookmarked');
         });
 
         test('togglePin announces unpinned state', () => {
@@ -722,7 +733,7 @@ describe('KeyboardManager', () => {
             mockApp.messageHandler.isPinned.mockReturnValue(false);
             const event = createKeyEvent('s');
             keyboardManager.handleKeyDown(event);
-            expect(keyboardManager.srAnnouncements.textContent).toBe('Message unpinned');
+            expect(keyboardManager.srAnnouncements.textContent).toBe('Bookmark removed');
         });
 
         test('deleteMessage announces deletion', () => {

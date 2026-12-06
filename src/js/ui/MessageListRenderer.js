@@ -190,7 +190,7 @@ export class MessageListRenderer {
                     </span>
                 </label>
                 <div class="message-item-main">
-                    <div class="message-sender">${escapeHTML(msg.senderName)}</div>
+                    <div class="message-sender">${escapeHTML(msg.senderName)}${msg.isSample ? '<span class="message-sample-badge">Sample</span>' : ''}</div>
                     <div class="message-subject-line">
                         <span class="message-subject grow">${escapeHTML(msg.subject)}</span>
                         <div class="shrink-0">

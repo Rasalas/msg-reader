@@ -130,7 +130,7 @@ export function setupFullDOM() {
 
         <!-- Drop Overlay -->
         <div class="drop-overlay">
-            <div class="drop-message">drop .msg/.eml files here</div>
+            <div class="drop-message"><span id="dropOverlayCount"></span></div>
         </div>
 
         <!-- Attachment Preview Modal -->
@@ -161,25 +161,22 @@ export function setupFullDOM() {
 
         <!-- Welcome Screen -->
         <div id="welcomeScreen" class="welcome-screen" style="display: flex;">
-            <div class="welcome-logo">msgReader</div>
-            <div class="welcome-content">
-                drop .msg/.eml files here or
-                <label class="browse-button">pick files
-                    <input type="file" id="fileInput" class="hidden" accept=".msg,.eml" multiple>
-                </label>
-            </div>
+            <h1 class="welcome-title">msgReader</h1>
+            <label class="welcome-dropzone">
+                <input type="file" id="fileInput" class="sr-only" accept=".msg,.eml" multiple>
+                <span class="welcome-drop-or" id="welcomeDropCount"></span>
+            </label>
+            <button type="button" id="openSamples" class="welcome-samples">Try it with sample emails</button>
         </div>
 
         <!-- Main App -->
         <div id="appContainer" class="app-container" style="display: none;">
             <div class="message-list">
                 <div class="app-logo">msgReader</div>
-                <div class="upload-area rounded-2xl border-2 border-slate-300">
-                    <label>
-                        drop .msg/.eml files here or click to upload
-                        <input type="file" id="fileInputInApp" class="hidden" accept=".msg,.eml" multiple>
-                    </label>
-                </div>
+                <label class="open-files">
+                    <input type="file" id="fileInputInApp" class="sr-only" accept=".msg,.eml" multiple>
+                    <span class="open-files-label">Open emails</span>
+                </label>
                 <div id="messageItems" class="message-items" role="listbox" aria-label="Email messages" tabindex="0"></div>
                 <button id="shortcutHint" class="shortcut-hint" aria-label="Show keyboard shortcuts">
                     Press <kbd>?</kbd> for shortcuts

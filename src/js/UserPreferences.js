@@ -29,3 +29,27 @@ export function setPdfAttachmentOpenMode(openMode) {
 export function pdfAttachmentsOpenInApp() {
     return getPdfAttachmentOpenMode() === PDF_ATTACHMENT_OPEN_MODE.IN_APP;
 }
+
+export const UPDATE_CHECK = {
+    ON: 'on',
+    OFF: 'off'
+};
+
+export const UPDATE_CHECK_STORAGE_KEY = 'msgReader_updateCheck';
+
+export function getUpdateCheck() {
+    const savedValue = storage.get(UPDATE_CHECK_STORAGE_KEY, UPDATE_CHECK.ON);
+    return Object.values(UPDATE_CHECK).includes(savedValue) ? savedValue : UPDATE_CHECK.ON;
+}
+
+export function setUpdateCheck(value) {
+    if (!Object.values(UPDATE_CHECK).includes(value)) {
+        return false;
+    }
+
+    return storage.set(UPDATE_CHECK_STORAGE_KEY, value);
+}
+
+export function updateChecksEnabled() {
+    return getUpdateCheck() === UPDATE_CHECK.ON;
+}

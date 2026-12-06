@@ -756,12 +756,32 @@ class UIManager {
     }
 
     // Drop overlay
-    showDropOverlay() {
-        this.dropOverlay?.classList.add('active');
+    /**
+     * @param {number} [count] - Number of dragged items, when the platform reports it
+     */
+    showDropOverlay(count) {
+        // On the welcome screen the drop zone itself reacts instead of the full-window overlay
+        const onWelcome = this.welcomeScreen && this.welcomeScreen.style.display !== 'none';
+        const countLabel = document.getElementById(
+            onWelcome ? 'welcomeDropCount' : 'dropOverlayCount'
+        );
+        if (countLabel && count > 0) {
+            countLabel.textContent = count === 1 ? '1 file' : `${count} files`;
+        }
+        if (onWelcome) {
+            this.welcomeScreen.classList.add('is-drag-over');
+        } else {
+            this.dropOverlay?.classList.add('active');
+        }
     }
 
     hideDropOverlay() {
         this.dropOverlay?.classList.remove('active');
+        this.welcomeScreen?.classList.remove('is-drag-over');
+        ['welcomeDropCount', 'dropOverlayCount'].forEach((id) => {
+            const countLabel = document.getElementById(id);
+            if (countLabel) countLabel.textContent = '';
+        });
     }
 
     // Toast notifications - delegated
