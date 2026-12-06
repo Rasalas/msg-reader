@@ -507,6 +507,8 @@ describe('File Opening Flow Integration', () => {
 
     describe('Drag and drop events', () => {
         it('should show drop overlay on dragover', () => {
+            uiManager.showAppContainer();
+
             // Act
             const dragOverEvent = new Event('dragover', { bubbles: true, cancelable: true });
             document.dispatchEvent(dragOverEvent);
@@ -515,8 +517,26 @@ describe('File Opening Flow Integration', () => {
             expect(domElements.dropOverlay.classList.contains('active')).toBe(true);
         });
 
+        it('highlights the welcome drop zone instead of the overlay', () => {
+            document.dispatchEvent(new Event('dragover', { bubbles: true, cancelable: true }));
+
+            expect(domElements.dropOverlay.classList.contains('active')).toBe(false);
+            expect(document.getElementById('welcomeScreen').classList.contains('is-drag-over')).toBe(
+                true
+            );
+
+            const dropEvent = new Event('drop', { bubbles: true, cancelable: true });
+            Object.defineProperty(dropEvent, 'dataTransfer', { value: { files: [] } });
+            document.dispatchEvent(dropEvent);
+
+            expect(document.getElementById('welcomeScreen').classList.contains('is-drag-over')).toBe(
+                false
+            );
+        });
+
         it('should hide drop overlay on drop', async () => {
             // Setup - Show overlay first
+            uiManager.showAppContainer();
             uiManager.showDropOverlay();
             expect(domElements.dropOverlay.classList.contains('active')).toBe(true);
 

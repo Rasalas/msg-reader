@@ -249,12 +249,10 @@ jobs:
             exit 1
           }
 
-          # Create zip (Windows uses .nsis.zip)
+          # Ship the installer itself: the updater's zip crate has no deflate support since
+          # tauri-plugin-updater 2.14.1, so a .nsis.zip fails to install (#131)
           $EXE_NAME = $NSIS_EXE.Name
-          $ZIP_NAME = $EXE_NAME -replace '\.exe$', '.nsis.zip'
-          Write-Host "Creating $ZIP_NAME..."
-
-          Compress-Archive -Path $NSIS_EXE.FullName -DestinationPath $ZIP_NAME -Force
+          Copy-Item $NSIS_EXE.FullName $EXE_NAME -Force
 
           # Download minisign for Windows
           Write-Host "Downloading minisign..."
@@ -269,16 +267,16 @@ jobs:
           [System.IO.File]::WriteAllBytes("$env:TEMP\private.key", $keyBytes)
 
           # Sign the file
-          Write-Host "Signing $ZIP_NAME..."
+          Write-Host "Signing $EXE_NAME..."
           if ($env:TAURI_SIGNING_PRIVATE_KEY_PASSWORD) {
             # Pipe password via stdin
-            $env:TAURI_SIGNING_PRIVATE_KEY_PASSWORD | & $minisignExe.FullName -S -s "$env:TEMP\private.key" -m $ZIP_NAME -t "msgReader v$VERSION"
+            $env:TAURI_SIGNING_PRIVATE_KEY_PASSWORD | & $minisignExe.FullName -S -s "$env:TEMP\private.key" -m $EXE_NAME -t "msgReader v$VERSION"
           } else {
-            & $minisignExe.FullName -S -s "$env:TEMP\private.key" -m $ZIP_NAME -t "msgReader v$VERSION"
+            & $minisignExe.FullName -S -s "$env:TEMP\private.key" -m $EXE_NAME -t "msgReader v$VERSION"
           }
 
           # Check if signature was created
-          if (-not (Test-Path "$ZIP_NAME.minisig")) {
+          if (-not (Test-Path "$EXE_NAME.minisig")) {
             Write-Host "ERROR: Signature file not created!"
             exit 1
           }
@@ -288,12 +286,12 @@ jobs:
 
           # Move to updater-files
           New-Item -ItemType Directory -Path "updater-files" -Force | Out-Null
-          Move-Item $ZIP_NAME "updater-files/" -Force
+          Move-Item $EXE_NAME "updater-files/" -Force
 
           # minisign creates .minisig file
-          $sigFile = "$ZIP_NAME.minisig"
+          $sigFile = "$EXE_NAME.minisig"
           if (Test-Path $sigFile) {
-            Move-Item $sigFile "updater-files/$ZIP_NAME.sig" -Force
+            Move-Item $sigFile "updater-files/$EXE_NAME.sig" -Force
           }
 
           Write-Host "=== Created updater files: ==="
@@ -431,11 +429,11 @@ jobs:
             gh release upload "$TAG_NAME" "$LINUX_TAR" --repo "${{ github.repository }}" --clobber
           fi
 
-          # Windows - keep original name
-          WINDOWS_ZIP=$(find artifacts/updater-windows-x86_64 -name "*.nsis.zip" -type f 2>/dev/null | head -1)
-          if [ -n "$WINDOWS_ZIP" ] && [ -f "$WINDOWS_ZIP" ]; then
-            echo "Uploading: $(basename "$WINDOWS_ZIP")"
-            gh release upload "$TAG_NAME" "$WINDOWS_ZIP" --repo "${{ github.repository }}" --clobber
+          # Windows - same bytes as the installer upload; repeated here because that one may fail silently
+          WINDOWS_EXE=$(find artifacts/updater-windows-x86_64 -name "*-setup.exe" -type f 2>/dev/null | head -1)
+          if [ -n "$WINDOWS_EXE" ] && [ -f "$WINDOWS_EXE" ]; then
+            echo "Uploading: $(basename "$WINDOWS_EXE")"
+            gh release upload "$TAG_NAME" "$WINDOWS_EXE" --repo "${{ github.repository }}" --clobber
           fi
 
       - name: Create and upload latest.json
@@ -480,7 +478,7 @@ jobs:
 
           # Windows
           SIG_WINDOWS=""
-          SIG_FILE=$(find artifacts/updater-windows-x86_64 -name "*.nsis.zip.sig" -type f 2>/dev/null | head -1)
+          SIG_FILE=$(find artifacts/updater-windows-x86_64 -name "*-setup.exe.sig" -type f 2>/dev/null | head -1)
           if [ -n "$SIG_FILE" ] && [ -f "$SIG_FILE" ]; then
             SIG_WINDOWS=$(cat "$SIG_FILE" | tr -d '\r')
             echo "Found windows signature: ${SIG_WINDOWS:0:50}..."
@@ -492,8 +490,8 @@ jobs:
           LINUX_TAR=$(find artifacts/updater-linux-x86_64 -name "*.AppImage.tar.gz" -type f 2>/dev/null | head -1)
           LINUX_TAR_NAME=$(basename "$LINUX_TAR" 2>/dev/null || echo "msgReader_${VERSION}_amd64.AppImage.tar.gz")
 
-          WINDOWS_ZIP=$(find artifacts/updater-windows-x86_64 -name "*.nsis.zip" -type f 2>/dev/null | head -1)
-          WINDOWS_ZIP_NAME=$(basename "$WINDOWS_ZIP" 2>/dev/null || echo "msgReader_${VERSION}_x64-setup.nsis.zip")
+          WINDOWS_EXE=$(find artifacts/updater-windows-x86_64 -name "*-setup.exe" -type f 2>/dev/null | head -1)
+          WINDOWS_EXE_NAME=$(basename "$WINDOWS_EXE" 2>/dev/null || echo "msgReader_${VERSION}_x64-setup.exe")
 
           # Export for node
           export SIG_DARWIN_AARCH64
@@ -508,7 +506,7 @@ jobs:
             const version = '${VERSION}';
             const baseUrl = '${BASE_URL}';
             const linuxTar = '${LINUX_TAR_NAME}';
-            const windowsZip = '${WINDOWS_ZIP_NAME}';
+            const windowsExe = '${WINDOWS_EXE_NAME}';
 
             // Base64 encode signatures (Tauri updater expects base64-encoded minisign format)
             const encodeSignature = (sig) => sig ? Buffer.from(sig).toString('base64') : '';
@@ -532,7 +530,7 @@ jobs:
                 },
                 'windows-x86_64': {
                   signature: encodeSignature(process.env.SIG_WINDOWS),
-                  url: baseUrl + '/' + windowsZip
+                  url: baseUrl + '/' + windowsExe
                 }
               }
             };

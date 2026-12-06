@@ -1,0 +1,144 @@
+From: msgReader Samples <samples@example.com>
+To: You <you@example.com>
+Subject: Welcome to msgReader
+Date: Sat, 05 Dec 2026 09:30:00 +0100
+Message-ID: <sample-welcome@example.com>
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="welcome-to-msgreader-0"
+
+--welcome-to-msgreader-0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+This is a sample email. msgReader shows .msg and .eml files right on your dev=
+ice.
+
+--welcome-to-msgreader-0
+MIME-Version: 1.0
+Content-Type: multipart/related; boundary="welcome-to-msgreader-2"
+
+--welcome-to-msgreader-2
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+<html><body style=3D"font-family: -apple-system, 'Segoe UI', Helvetica, Arial=
+, sans-serif; color: #0f172a; line-height: 1.55;">
+<div style=3D"max-width: 600px;">
+<img src=3D"cid:sample-logo@example.com" alt=3D"msgReader" width=3D"56" heigh=
+t=3D"56" style=3D"display: block; width: 56px; height: 56px;">
+<h1 style=3D"font-size: 22px; margin: 20px 0 8px;">Welcome to msgReader</h1>
+<p>This is one of three sample emails, so you can look around before opening =
+your own.
+Everything happens on your device: msgReader never uploads your emails.</p>
+<h2 style=3D"font-size: 16px; margin: 24px 0 8px;">Things to try</h2>
+<table cellpadding=3D"0" cellspacing=3D"0" style=3D"border-collapse: collapse=
+; width: 100%;">
+<tr><td style=3D"padding: 8px 12px; border-bottom: 1px solid #e2e8f0; white-s=
+pace: nowrap;"><b>j</b> / <b>k</b></td><td style=3D"padding: 8px 12px; border=
+-bottom: 1px solid #e2e8f0;">Move between messages</td></tr>
+<tr><td style=3D"padding: 8px 12px; border-bottom: 1px solid #e2e8f0;"><b>/</=
+b></td><td style=3D"padding: 8px 12px; border-bottom: 1px solid #e2e8f0;">Sea=
+rch all open emails</td></tr>
+<tr><td style=3D"padding: 8px 12px; border-bottom: 1px solid #e2e8f0;"><b>s</=
+b></td><td style=3D"padding: 8px 12px; border-bottom: 1px solid #e2e8f0;">Boo=
+kmark/highlight a message</td></tr>
+<tr><td style=3D"padding: 8px 12px; border-bottom: 1px solid #e2e8f0;"><b>?</=
+b></td><td style=3D"padding: 8px 12px; border-bottom: 1px solid #e2e8f0;">Sho=
+w all keyboard shortcuts</td></tr>
+</table>
+<p style=3D"margin-top: 20px;">Open <b>Site visit: photos and report</b> to p=
+review a PDF and a photo attachment.
+The settings (gear icon) switch between light and dark mode, also for the ema=
+il content.</p>
+<p style=3D"color: #64748b; font-size: 13px; margin-top: 24px;">Done looking?=
+ Delete the samples with the Delete key, or simply open your own .msg and .em=
+l files.</p>
+</div>
+</body></html>
+
+--welcome-to-msgreader-2
+Content-Type: image/png
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="msgreader-logo.png"
+Content-ID: <sample-logo@example.com>
+MIME-Version: 1.0
+
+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
+
+--welcome-to-msgreader-2--
+
+--welcome-to-msgreader-0--

@@ -107,6 +107,11 @@ class KeyboardManager {
      * @param {KeyboardEvent} event
      */
     handleKeyDown(event) {
+        // A native modal dialog handles its own keys, including Escape
+        if (document.querySelector('dialog[open]')) {
+            return;
+        }
+
         // Ignore if typing in an input field (unless it's Escape)
         if (this.isInputFocused() && event.key !== 'Escape') {
             return;
@@ -345,7 +350,7 @@ class KeyboardManager {
 
         this.app.togglePin(targetIndexInAll);
         const isPinned = this.app.messageHandler.isPinned(targetMessage);
-        this.announce(isPinned ? 'Message pinned' : 'Message unpinned');
+        this.announce(isPinned ? 'Message bookmarked' : 'Bookmark removed');
     }
 
     /**

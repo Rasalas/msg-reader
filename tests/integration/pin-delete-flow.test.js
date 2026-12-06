@@ -432,7 +432,7 @@ describe('Pin and Delete Flow Integration', () => {
     });
 
     describe('Screen reader announcements', () => {
-        it('should announce when message is pinned', async () => {
+        it('should announce when message is bookmarked', async () => {
             // Arrange
             await addMessages(1);
             app.showMessage(0);
@@ -444,7 +444,7 @@ describe('Pin and Delete Flow Integration', () => {
             await waitForDOMUpdate();
 
             // Assert
-            expect(domElements.srAnnouncements.textContent).toContain('pinned');
+            expect(domElements.srAnnouncements.textContent).toBe('Message bookmarked');
         });
 
         it('should announce when message is deleted', async () => {

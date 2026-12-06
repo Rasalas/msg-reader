@@ -207,8 +207,34 @@ describe('UIManager (Facade)', () => {
 
     describe('Drop overlay', () => {
         test('showDropOverlay adds active class', () => {
+            uiManager.showAppContainer();
             uiManager.showDropOverlay();
             expect(uiManager.dropOverlay.classList.contains('active')).toBe(true);
+        });
+
+        test('shows the dragged file count on the overlay', () => {
+            document.body.insertAdjacentHTML('beforeend', '<span id="dropOverlayCount"></span>');
+            uiManager.showAppContainer();
+
+            uiManager.showDropOverlay(1);
+            expect(document.getElementById('dropOverlayCount').textContent).toBe('1 file');
+
+            uiManager.hideDropOverlay();
+            expect(document.getElementById('dropOverlayCount').textContent).toBe('');
+        });
+
+        test('highlights the welcome drop zone instead of the overlay', () => {
+            document.body.insertAdjacentHTML('beforeend', '<span id="welcomeDropCount"></span>');
+
+            uiManager.showDropOverlay(3);
+
+            expect(uiManager.dropOverlay.classList.contains('active')).toBe(false);
+            expect(uiManager.welcomeScreen.classList.contains('is-drag-over')).toBe(true);
+            expect(document.getElementById('welcomeDropCount').textContent).toBe('3 files');
+
+            uiManager.hideDropOverlay();
+            expect(uiManager.welcomeScreen.classList.contains('is-drag-over')).toBe(false);
+            expect(document.getElementById('welcomeDropCount').textContent).toBe('');
         });
 
         test('hideDropOverlay removes active class', () => {

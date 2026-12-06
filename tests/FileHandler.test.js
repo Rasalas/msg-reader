@@ -218,6 +218,26 @@ describe('FileHandler', () => {
             expect(mockMessageHandler.addMessage).toHaveBeenCalled();
         });
 
+        test('marks bundled samples so the list can label them', () => {
+            const file = { name: 'welcome-to-msgreader.eml' };
+
+            fileHandler.openSampleFiles([file]);
+            mockFileReader.onload({ target: { result: new ArrayBuffer(8) } });
+
+            expect(mockMessageHandler.addMessage).toHaveBeenCalledWith(
+                expect.objectContaining({ isSample: true }),
+                'welcome-to-msgreader.eml'
+            );
+        });
+
+        test('does not mark files the user opened as samples', () => {
+            fileHandler.handleFile({ name: 'test.eml' });
+            mockFileReader.onload({ target: { result: new ArrayBuffer(8) } });
+
+            const [msgInfo] = mockMessageHandler.addMessage.mock.calls[0];
+            expect(msgInfo.isSample).toBeUndefined();
+        });
+
         test('parses EML file on load', () => {
             const file = { name: 'test.eml' };
             mockMessageHandler.getMessages.mockReturnValue([{ subject: 'Test' }]);

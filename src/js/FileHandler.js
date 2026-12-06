@@ -27,7 +27,7 @@ class FileHandler {
     setupEventListeners() {
         document.addEventListener('dragover', (e) => {
             e.preventDefault();
-            this.uiManager.showDropOverlay();
+            this.uiManager.showDropOverlay(e.dataTransfer?.items?.length);
         });
 
         document.addEventListener('dragleave', (e) => {
@@ -77,10 +77,20 @@ class FileHandler {
     }
 
     /**
+     * Opens the bundled sample emails; they are labelled as samples in the list
+     * @param {File[]} files - Files from loadSampleEmails()
+     */
+    openSampleFiles(files) {
+        files.forEach((file) => this.handleFile(file, { sample: true }));
+    }
+
+    /**
      * Processes a single file
      * @param {File} file - The file to process
+     * @param {Object} [options]
+     * @param {boolean} [options.sample] - Mark the message as a bundled sample
      */
-    handleFile(file) {
+    handleFile(file, { sample = false } = {}) {
         const reader = new FileReader();
 
         reader.onerror = (error) => {
@@ -113,6 +123,7 @@ class FileHandler {
                 // Store raw buffer and file type for potential re-parsing in dev mode
                 msgInfo._rawBuffer = fileBuffer;
                 msgInfo._fileType = extension;
+                if (sample) msgInfo.isSample = true;
 
                 const message = this.messageHandler.addMessage(msgInfo, file.name);
 
