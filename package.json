@@ -44,7 +44,7 @@
     "rtf-stream-parser": "^4.0.0"
   },
   "devDependencies": {
-    "@babel/core": "^7.29.0",
+    "@babel/core": "^8.1.4",
     "@babel/preset-env": "^7.29.3",
     "@eslint/js": "^10.0.1",
     "@tailwindcss/vite": "^4.3.1",
